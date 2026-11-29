@@ -170,8 +170,7 @@ public class PerceptronController {
         try {
             result = new PerceptronTrainer(
                     PerceptronTrainer.DEFAULT_LEARNING_RATE,
-                    PerceptronTrainer.DEFAULT_MAX_EPOCHS,
-                    PerceptronTrainer.PRODUCTION_POSITIVE_CLASS_WEIGHT).train(trainingDataset);
+                    PerceptronTrainer.DEFAULT_MAX_EPOCHS).train(trainingDataset);
         } catch (IllegalArgumentException exception) {
             showError("Training failed: " + describe(exception));
             workflowStatusLabel.setText("Training failed. Check the training dataset.");
@@ -291,8 +290,10 @@ public class PerceptronController {
     private void showRouteResult(RoutePlanningResult result) {
         routePredictionsBox.getChildren().clear();
         for (BinPrediction prediction : result.predictions()) {
-            routePredictionsBox.getChildren().add(new Label(
-                    prediction.bin().id() + ": " + (prediction.needsPickup() ? "PICKUP" : "NO PICKUP")));
+            Label predictionLabel = new Label(
+                    prediction.bin().id() + ": " + (prediction.needsPickup() ? "PICKUP" : "NO PICKUP"));
+            predictionLabel.getStyleClass().add("route-prediction");
+            routePredictionsBox.getChildren().add(predictionLabel);
         }
         String route = result.optimizationResult().bestRoute().stream()
                 .map(RouteLocation::id).collect(java.util.stream.Collectors.joining(" → "));
@@ -362,6 +363,7 @@ public class PerceptronController {
             Circle marker = new Circle(x, y, location.id().equals("DEPOT") ? 7.0 : 5.0);
             marker.getStyleClass().add(location.id().equals("DEPOT") ? "depot-marker" : "pickup-marker");
             Label label = new Label(location.id());
+            label.getStyleClass().add("route-map-label");
             label.setLayoutX(x + 8.0);
             label.setLayoutY(y - 12.0);
             routeMapPane.getChildren().addAll(marker, label);

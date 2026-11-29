@@ -11,7 +11,7 @@ JavaFX application for the Campus Waste Collection assignment. It trains a three
 - Separate training and test CSV selection.
 - `Train and Test` workflow.
 - Test accuracy, missed pickups, false pickup alerts, confusion-matrix counts, epochs, and convergence status.
-- Production training uses a positive-class update weight of `110.0` to prioritize detecting pickup cases; the value is defined as `PerceptronTrainer.PRODUCTION_POSITIVE_CLASS_WEIGHT`.
+- Production training uses the standard equal-weight Perceptron update for both labels. The supplied replacement datasets are balanced, so no legacy positive-class compensation is applied.
 - Manual entry of the three readings for one bin.
 - `Pickup` / `No pickup` prediction.
 - Current fill value shown from the first reading. The assignment does not define categorical fill thresholds, so the UI displays the supplied dataset value rather than inventing thresholds.
@@ -32,8 +32,8 @@ JavaFX application for the Campus Waste Collection assignment. It trains a three
 
 The project includes the supplied datasets under `src/main/resources/data`:
 
-- `waste_bin_perceptron_train.csv`
-- `waste_bin_perceptron_test.csv`
+- `waste_bin_perceptron_train_balanced.csv`
+- `waste_bin_perceptron_test_balanced.csv`
 
 Each file has three numeric feature columns and a `pickup_label` column. Route-planning bins are entered through the UI because the assignment asks the user to create and edit a bin count.
 

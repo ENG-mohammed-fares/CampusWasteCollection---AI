@@ -201,23 +201,43 @@ class PerceptronTrainerTest {
     void realDatasetMeetsRequiredTestMetrics() throws IOException {
         Path dataDirectory = Path.of("src", "main", "resources", "data");
         PerceptronCsvLoader loader = new PerceptronCsvLoader();
-        PerceptronDataset trainingDataset = loader.load(dataDirectory.resolve("waste_bin_perceptron_train.csv"));
-        PerceptronDataset testDataset = loader.load(dataDirectory.resolve("waste_bin_perceptron_test.csv"));
+        PerceptronDataset trainingDataset = loader.load(
+                dataDirectory.resolve("waste_bin_perceptron_train_balanced.csv"));
+        PerceptronDataset testDataset = loader.load(
+                dataDirectory.resolve("waste_bin_perceptron_test_balanced.csv"));
 
         PerceptronTrainingResult training = new PerceptronTrainer(
                 PerceptronTrainer.DEFAULT_LEARNING_RATE,
-                PerceptronTrainer.DEFAULT_MAX_EPOCHS,
-                PerceptronTrainer.PRODUCTION_POSITIVE_CLASS_WEIGHT).train(trainingDataset);
+                PerceptronTrainer.DEFAULT_MAX_EPOCHS).train(trainingDataset);
         PerceptronEvaluationResult evaluation = new PerceptronEvaluator()
                 .evaluate(training.model(), trainingDataset, testDataset);
 
         assertAll(
-                () -> assertEquals(2113, evaluation.totalSamples()),
-                () -> assertEquals(198, evaluation.truePositives()),
-                () -> assertEquals(36, evaluation.trueNegatives()),
-                () -> assertEquals(1879, evaluation.falsePositives()),
-                () -> assertEquals(0, evaluation.falseNegatives()),
-                () -> assertEquals(234.0 / 2113.0, evaluation.accuracy(), 1.0e-12),
+                () -> assertEquals(List.of(
+                        "x1_current_fill", "x2_recent_fill_change", "x3_time_since_collection"),
+                        trainingDataset.featureColumns()),
+                () -> assertEquals(trainingDataset.featureColumns(), testDataset.featureColumns()),
+                () -> assertEquals(1414, trainingDataset.samples().size()),
+                () -> assertEquals(396, testDataset.samples().size()),
+                () -> assertEquals(707, trainingDataset.samples().stream()
+                        .filter(sample -> sample.pickupLabel() == 1).count()),
+                () -> assertEquals(707, trainingDataset.samples().stream()
+                        .filter(sample -> sample.pickupLabel() == -1).count()),
+                () -> assertEquals(198, testDataset.samples().stream()
+                        .filter(sample -> sample.pickupLabel() == 1).count()),
+                () -> assertEquals(198, testDataset.samples().stream()
+                        .filter(sample -> sample.pickupLabel() == -1).count()),
+                () -> assertEquals(117, evaluation.truePositives()),
+                () -> assertEquals(179, evaluation.trueNegatives()),
+                () -> assertEquals(19, evaluation.falsePositives()),
+                () -> assertEquals(81, evaluation.falseNegatives()),
+                () -> assertEquals(396, evaluation.totalSamples()),
+                () -> assertEquals(396, evaluation.truePositives() + evaluation.trueNegatives()
+                        + evaluation.falsePositives() + evaluation.falseNegatives()),
+                () -> assertEquals(0.7474747474747475, evaluation.accuracy(), 1.0e-12),
+                () -> assertEquals(117.0 / 136.0, evaluation.precision(), 1.0e-12),
+                () -> assertEquals(117.0 / 198.0, evaluation.recall(), 1.0e-12),
+                () -> assertEquals(0.7005988023952097, evaluation.f1Score(), 1.0e-12),
                 () -> assertTrue(training.epochsCompleted() <= PerceptronTrainer.DEFAULT_MAX_EPOCHS));
     }
 }

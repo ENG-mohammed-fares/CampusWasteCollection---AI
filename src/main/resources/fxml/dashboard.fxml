@@ -434,13 +434,13 @@
                                         </VBox>
                                         <VBox styleClass="panel" spacing="12">
                                             <Label text="Simulated Annealing settings" styleClass="panel-title"/>
-                                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                            <FlowPane hgap="10" vgap="8" alignment="CENTER_LEFT" prefWrapLength="430">
                                                 <Label text="Initial temperature" styleClass="field-caption"/>
                                                 <TextField fx:id="initialTemperatureField" text="60" prefWidth="90"/>
                                                 <Label text="Cooling rate" styleClass="field-caption"/>
                                                 <TextField fx:id="coolingRateField" text="0.997" prefWidth="90"/>
                                                 <Button text="Plan Route" onAction="#planRoute" styleClass="primary-button"/>
-                                            </HBox>
+                                            </FlowPane>
                                             <Label fx:id="routeSummaryLabel" text="Create bins, train the model, then plan a route." wrapText="true" styleClass="status-message"/>
                                         </VBox>
                                             </VBox>

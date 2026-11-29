@@ -29,7 +29,7 @@ public final class PerceptronCsvLoader {
     private static final CSVFormat FORMAT = CSVFormat.DEFAULT.builder()
             .setTrim(true)
             .setIgnoreEmptyLines(true)
-            .build();
+            .get();
 
     public PerceptronDataset load(Path csvPath) throws IOException {
         Objects.requireNonNull(csvPath, "csvPath must not be null");

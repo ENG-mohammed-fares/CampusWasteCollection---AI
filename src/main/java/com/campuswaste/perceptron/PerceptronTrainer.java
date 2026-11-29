@@ -8,7 +8,6 @@ public final class PerceptronTrainer {
 
     public static final double DEFAULT_LEARNING_RATE = 1.0;
     public static final int DEFAULT_MAX_EPOCHS = 1000;
-    public static final double PRODUCTION_POSITIVE_CLASS_WEIGHT = 110.0;
 
     private static final int INPUT_COUNT = 3;
 

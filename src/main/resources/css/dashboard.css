@@ -63,10 +63,12 @@
 .result-value { -fx-font-size: 14px; -fx-font-weight: 600; -fx-text-fill: -ink; }
 .status-message, .prediction-result { -fx-font-size: 14px; -fx-text-fill: -muted; }
 .prediction-result { -fx-font-weight: 600; -fx-text-fill: -ink; }
+.route-prediction { -fx-font-size: 13px; -fx-font-weight: 600; -fx-text-fill: -ink; }
 .disclaimer { -fx-font-size: 12px; -fx-text-fill: -muted; }
 .error-message { -fx-font-size: 13px; -fx-text-fill: -danger; -fx-background-color: #F5E2DE; -fx-padding: 8px 10px; -fx-background-radius: 6px; }
 .warning-message { -fx-font-size: 13px; -fx-text-fill: -warning; -fx-background-color: #F4E8D1; -fx-padding: 8px 10px; -fx-background-radius: 6px; }
 .route-map { -fx-background-color: #FAF8F0; -fx-border-color: -line; -fx-border-radius: 6px; -fx-background-radius: 6px; }
+.route-map-label { -fx-background-color: rgba(255, 253, 247, 0.88); -fx-background-radius: 3px; -fx-padding: 2px 4px; -fx-text-fill: -ink; -fx-font-size: 12px; -fx-font-weight: 600; }
 .route-line { -fx-stroke: -moss; -fx-stroke-width: 2; }
 .pickup-marker { -fx-fill: -moss; -fx-stroke: white; -fx-stroke-width: 1; }
 .depot-marker { -fx-fill: -kiln; -fx-stroke: white; -fx-stroke-width: 1; }
@@ -77,7 +79,9 @@
 .chart { -fx-background-color: -paper; }
 .chart-plot-background { -fx-background-color: -paper; }
 .chart-vertical-grid-lines, .chart-horizontal-grid-lines { -fx-stroke: -line; }
-.axis { -fx-tick-label-fill: -muted; -fx-label-fill: -muted; }
+.axis { -fx-tick-label-fill: -ink; -fx-label-fill: -ink; }
+.axis-tick-mark { -fx-stroke: -muted; }
 .chart-series-line.series0 { -fx-stroke: -kiln; -fx-stroke-width: 2px; }
 .chart-series-line.series1 { -fx-stroke: -moss; -fx-stroke-width: 2px; }
 .chart-legend { -fx-background-color: -paper; }
+.chart-legend .label, .chart-legend-item { -fx-text-fill: -ink; }
