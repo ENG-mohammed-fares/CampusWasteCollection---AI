@@ -50,7 +50,9 @@ Each file has three numeric feature columns and a `pickup_label` column. Route-p
 1. Open the folder containing `pom.xml`.
 2. Import it as a Maven project.
 3. Select JDK 21 as the project SDK.
-4. Run `com.campuswaste.app.MainApp`.
+4. Run `com.campuswaste.app.Launcher` from IntelliJ IDEA. This plain Java entry point avoids the
+   "JavaFX runtime components are missing" message that can occur when IntelliJ launches a class
+   extending `Application` directly.
 5. In the Perceptron tab, choose the training and test CSV files and press `Train and Test`.
 6. Open Route Planning, create the bins, edit their readings, and press `Plan Route`.
 
